@@ -25,6 +25,12 @@ posts.forEach((url, index) => {
   console.log(`${index + 1}. status ${ids[index]} ${url}`);
 });
 console.log(`posts=${posts.length} distinct=${distinct.size}`);
+const handles = posts.map((url) => {
+  const match = url.match(/x\.com\/([^/]+)\/status\//);
+  return match ? match[1].toLowerCase() : 'missing';
+});
+const oneAccount = new Set(handles).size <= 1 && !handles.includes('missing');
+console.log(`handles=${[...new Set(handles)].join(',') || 'none'}`);
 const countOk = posts.length >= 1 && posts.length <= 4;
 const idsOk = ids.every((id) => id !== 'missing');
-console.log(`ready=${countOk && idsOk && distinct.size === posts.length}`);
+console.log(`ready=${countOk && idsOk && oneAccount && distinct.size === posts.length}`);
